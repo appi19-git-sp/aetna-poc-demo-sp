@@ -1,0 +1,519 @@
+/* stylelint-disable no-descending-specificity -- consolidated variant file */
+
+/* Hero block — base (full-bleed overlay) + variants (article, hero-card, hero-callout) */
+
+/* Shared: full-bleed container — no section padding on hero */
+main > .hero-container {
+  padding: 0;
+}
+
+.hero-container .hero-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+/* ===== Base hero (full-bleed overlay with gradient) ===== */
+
+/* Set hero button shadow color — black on hero (over image) */
+.hero {
+  --btn-shadow: var(--dark-color);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: min(65vh, 400px);
+  padding: var(--gap-2xl) var(--gap-lg);
+  overflow: hidden;
+  color: var(--text-on-dark);
+}
+
+.hero picture {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  object-fit: cover;
+  box-sizing: border-box;
+}
+
+.hero img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+/* overlay gradient — bottom-to-top for text readability */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(0deg, rgb(0 0 0 / 75%) 0%, rgb(0 0 0 / 45%) 40%, rgb(0 0 0 / 25%));
+  pointer-events: none;
+}
+
+.hero > div {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-max-width);
+  width: 100%;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.hero h1,
+.hero h2,
+.hero h3,
+.hero h4,
+.hero h5,
+.hero h6 {
+  color: var(--background-color);
+  margin-bottom: var(--gap-lg);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 35%);
+}
+
+.hero h1 {
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 608px;
+}
+
+.hero p:not(.tag-pill) {
+  color: var(--text-on-dark);
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+  max-width: 608px;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 35%);
+}
+
+/* eyebrow pill — uses .tag-pill utility, adds hero-specific overrides */
+.hero .tag-pill {
+  margin-bottom: var(--gap-md);
+  text-shadow: none;
+}
+
+/* lead paragraph — after h1 */
+.hero > div > h1 + p {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-on-dark);
+  max-width: 608px;
+  margin-bottom: var(--gap-lg);
+}
+
+/* button group — higher specificity to override .section.dark .button-group centering */
+.section .hero .button-group {
+  justify-content: flex-start;
+}
+
+.hero .button-wrapper {
+  display: inline-block;
+  margin-right: var(--gap-md);
+}
+
+.hero .button-wrapper:last-child {
+  margin-right: 0;
+}
+
+/*
+ * Hero buttons — must override the global reset (main a.button:any-link)
+ * which strips padding, border-radius, box-shadow, font-size, etc.
+ * Specificity of reset: 0,2,1 — we use main .hero a.button:any-link (0,3,1)
+ */
+main .hero a.button:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--button-border-radius);
+  padding: var(--button-padding);
+  font-family: var(--button-font-family);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  letter-spacing: var(--button-letter-spacing);
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 0 var(--btn-shadow, var(--dark-color));
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+main .hero a.button:any-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 0 var(--btn-shadow, var(--dark-color));
+  text-decoration: none;
+}
+
+main .hero a.button:any-link:active {
+  transform: translateY(0);
+  box-shadow: 0 0 0 var(--btn-shadow, var(--dark-color));
+}
+
+/* primary button on hero — accent bg, dark text */
+main .hero a.button.primary:any-link {
+  background: var(--accent-color);
+  border: 2px solid var(--accent-color);
+  color: var(--dark-color);
+}
+
+main .hero a.button.primary:any-link:hover {
+  filter: brightness(0.9);
+}
+
+/* secondary button on hero — white outline, dark shadow */
+main .hero a.button.secondary:any-link {
+  background: transparent;
+  border: 2px solid rgb(255 255 255 / 50%);
+  color: var(--background-color);
+}
+
+main .hero a.button.secondary:any-link:hover {
+  border-color: var(--background-color);
+  background-color: var(--accent-color);
+  color: var(--dark-color);
+}
+
+@media (width < 768px) {
+  .section .hero .button-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--gap-sm);
+  }
+
+  .hero .button-wrapper {
+    margin-right: 0;
+  }
+
+  main .hero a.button:any-link {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (width >= 768px) {
+  .hero {
+    min-height: 65vh;
+    padding: var(--gap-3xl) var(--gap-xl);
+  }
+
+  .hero p:not(.tag-pill) {
+    font-size: 20px;
+  }
+
+  .hero h1 {
+    font-size: var(--heading-font-size-xxl);
+    letter-spacing: -1.12px;
+  }
+}
+
+/* ===== Hero Article variant ===== */
+.hero.article {
+  min-height: min(55vh, 380px);
+}
+
+.hero.article p:not(.tag-pill) {
+  font-size: inherit;
+  line-height: inherit;
+  max-width: none;
+  margin: 0;
+}
+
+/* breadcrumbs — reset eyebrow styles from base */
+.hero.article > div > p:first-child {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  color: var(--text-on-dark);
+  margin-bottom: var(--gap-xl);
+}
+
+.hero.article a {
+  color: rgb(255 255 255 / 70%);
+  font-size: var(--body-font-size-s);
+}
+
+/* tag line — "Expedition · Americas · Hiking" (non-pill, text-only) */
+.hero.article > div > p:nth-child(2) {
+  font-family: var(--heading-font-family);
+  font-size: var(--tag-font-size);
+  font-weight: 600;
+  letter-spacing: var(--tag-letter-spacing);
+  color: var(--accent-color);
+  margin-bottom: var(--gap-md);
+}
+
+/* em-wrapped tag pills — uses .tag-pill utility, adds hero article overrides */
+.hero.article .tag-pill {
+  font-style: normal;
+  margin-right: var(--gap-sm);
+  margin-bottom: var(--gap-md);
+}
+
+/* author avatar — paragraph right after h1 containing only an img */
+.hero.article > div > h1 + p > img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgb(255 255 255 / 30%);
+}
+
+/* fallback: attribute-based avatar detection */
+.hero.article img[width="44"],
+.hero.article img[alt*="avatar"] {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgb(255 255 255 / 30%);
+}
+
+/* author name */
+.hero.article > div > h1 + p + p {
+  font-weight: 700;
+  color: var(--background-color);
+  margin-top: var(--gap-sm);
+}
+
+/* author date/read time */
+.hero.article > div > h1 + p + p + p {
+  color: var(--text-on-dark-muted);
+  font-size: var(--body-font-size-s);
+}
+
+@media (width >= 768px) {
+  .hero.article {
+    min-height: min(55vh, 420px);
+  }
+}
+
+/* ===== Hero Card variant (full-bleed photo + white text card overlapping bottom-right) ===== */
+.hero.hero-card {
+  --hero-card-bg: #f5f5f5;
+  --hero-card-container: 100%;
+  --hero-card-width: 500px;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: unset;
+  padding: 0 0 5%;
+  overflow: visible;
+  background-color: var(--hero-card-bg);
+  color: var(--text-color);
+}
+
+/* no gradient overlay — text sits on its own card */
+.hero.hero-card::after {
+  content: none;
+}
+
+.hero.hero-card > picture {
+  position: relative;
+  inset: auto;
+  display: block;
+  grid-row: 1;
+  line-height: 0;
+}
+
+.hero.hero-card > picture img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  object-position: 80% 35%;
+}
+
+/* text card — overlaps the photo bottom on mobile, stacked under it */
+.hero.hero-card > .hero-content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  grid-row: 2;
+  width: 90%;
+  max-width: none;
+  margin: -15% auto 0;
+  padding: 40px;
+  border-radius: 24px;
+  background-color: #fff;
+  filter: drop-shadow(2px -12px 10px rgb(0 0 0 / 25%));
+  text-align: left;
+}
+
+.hero.hero-card h1,
+.hero.hero-card h2,
+.hero.hero-card h3,
+.hero.hero-card h4,
+.hero.hero-card h5,
+.hero.hero-card h6 {
+  margin: 0;
+  max-width: none;
+  color: #7d3f98;
+  font-family: inherit;
+  font-weight: 400;
+  text-shadow: none;
+}
+
+.hero.hero-card h1 {
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.hero.hero-card h2,
+.hero.hero-card h3 {
+  font-size: 24px;
+  line-height: 30px;
+}
+
+.hero.hero-card p:not(.tag-pill),
+.hero.hero-card .hero-content > h1 + p {
+  margin: 0;
+  max-width: none;
+  color: #000;
+  font-size: 16px;
+  line-height: 24px;
+  text-shadow: none;
+}
+
+/* photo spans rows 1-2; the card sits in rows 2-3 so it overhangs the photo bottom by 37px,
+   right-aligned 16px inside the source content column (600 / 900 / 1200px) */
+@media (width >= 600px) {
+  .hero.hero-card {
+    --hero-card-container: 600px;
+
+    grid-template-columns:
+      1fr minmax(0, var(--hero-card-width))
+      calc((100% - min(100%, var(--hero-card-container))) / 2 + 16px);
+    grid-template-rows: 1fr auto 37px;
+    padding-bottom: 8px;
+  }
+
+  .hero.hero-card > picture {
+    grid-column: 1 / -1;
+    grid-row: 1 / 3;
+  }
+
+  .hero.hero-card > picture img {
+    height: 720px;
+  }
+
+  .hero.hero-card > .hero-content {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    width: auto;
+    margin: 0;
+  }
+}
+
+@media (width >= 900px) {
+  .hero.hero-card {
+    --hero-card-container: 900px;
+  }
+}
+
+@media (width >= 1200px) {
+  .hero.hero-card {
+    --hero-card-container: 1200px;
+    --hero-card-width: 600px;
+  }
+}
+
+/* ===== Hero Callout variant (inline icon above centered text, on the section color) ===== */
+.hero.hero-callout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 0 24px;
+  overflow: visible;
+  color: inherit;
+  text-align: center;
+}
+
+.hero.hero-callout::after {
+  content: none;
+}
+
+.hero.hero-callout > div {
+  position: static;
+  max-width: 900px;
+  text-align: center;
+}
+
+.hero.hero-callout .hero-callout-icon {
+  margin-bottom: 16px;
+  line-height: 0;
+}
+
+.hero.hero-callout .hero-callout-icon picture {
+  position: static;
+  display: inline-block;
+}
+
+.hero.hero-callout .hero-callout-icon img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.hero.hero-callout h1,
+.hero.hero-callout h2,
+.hero.hero-callout h3 {
+  margin: 0 0 8px;
+  color: inherit;
+  text-wrap: balance;
+}
+
+.hero.hero-callout p {
+  margin: 0;
+  color: inherit;
+}
+
+/* ===== Aetna State of Florida (body.florida) — hero-callout ===== */
+body.florida .hero.hero-callout .hero-callout-icon {
+  margin-bottom: 18px;
+}
+
+body.florida .hero.hero-callout .hero-callout-icon img {
+  width: 75px;
+  height: 75px;
+}
+
+body.florida .hero.hero-callout h3 {
+  margin: 0;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 37.8px;
+}
+
+body.florida .hero.hero-callout h3 strong {
+  font-weight: 600;
+}
+
+body.florida .hero.hero-callout p {
+  margin: 0 0 7.5px;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 27px;
+  line-height: 37.8px;
+}
+
+body.florida .hero.hero-callout {
+  padding: 0;
+}
+
+body.florida .hero.hero-callout .hero-callout-content {
+  max-width: none;
+  text-align: center;
+}
+
+body.florida .hero.hero-callout .hero-callout-content * {
+  text-shadow: none;
+}

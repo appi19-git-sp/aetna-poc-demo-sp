@@ -1,0 +1,5 @@
+# Initial content source, read once by AEM Code Sync when the site is first set up.
+# Afterwards the content source lives in the site configuration (tools.aem.live);
+# editing this file has no effect.
+mountpoints:
+  /: https://mphasis.sharepoint.com/sites/AdobeTeam709/Shared%20Documents/aetna-poc-demo

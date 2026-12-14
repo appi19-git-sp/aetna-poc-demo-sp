@@ -1,0 +1,486 @@
+/* stylelint-disable no-descending-specificity -- consolidated variant file */
+
+/* Cards block — base + variants (cards-article, cards-feature, cards-icon, cards-icon-centered) */
+
+/* ===== Base cards ===== */
+.cards > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
+  gap: var(--gap-lg);
+}
+
+.cards > ul > li {
+  border: 1px solid var(--border-color-light);
+  background-color: var(--background-color);
+}
+
+/* Full-surface card link — covers entire card without affecting layout */
+.cards .cards-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cards .cards-card-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cards .cards-card-body {
+  margin: var(--gap-md);
+}
+
+.cards .cards-card-image {
+  line-height: 0;
+}
+
+.cards > ul > li img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* ===== Cards Article variant ===== */
+.cards.cards-article > ul {
+  grid-template-columns: 1fr;
+  gap: var(--gap-md);
+}
+
+.cards.cards-article > ul > li {
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--card-border-radius);
+  overflow: hidden;
+  background-color: var(--background-color);
+  transition: var(--card-hover-transition);
+}
+
+.cards.cards-article > ul > li:hover {
+  background-color: var(--cream-color);
+  border-color: var(--border-color);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.cards.cards-article .cards-card-image {
+  overflow: hidden;
+  line-height: 0;
+  aspect-ratio: 16 / 10;
+}
+
+/* handle img inside <p> (no <picture> wrapper) */
+.cards.cards-article .cards-card-image p {
+  margin: 0;
+  line-height: 0;
+}
+
+.cards.cards-article > ul > li img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.cards.cards-article .cards-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  padding: var(--gap-lg) var(--gap-md);
+  margin: 0;
+}
+
+/* tag pill — uses .tag-pill utility from styles.css */
+.cards.cards-article .cards-card-body .tag-pill {
+  width: fit-content;
+}
+
+/* secondary tag text — em wrapper (region: Americas, Europe) */
+.cards.cards-article .cards-card-body em {
+  font-style: normal;
+  color: var(--text-color-muted);
+  font-size: var(--body-font-size-s);
+}
+
+.cards.cards-article .cards-card-body h3,
+.cards.cards-article .cards-card-body h5 {
+  margin: 0;
+  font-size: var(--body-font-size-s);
+  letter-spacing: 0.7px;
+  line-height: 1.1;
+  color: var(--dark-color);
+}
+
+.cards.cards-article .cards-card-body h3 a,
+.cards.cards-article .cards-card-body h5 a {
+  color: var(--dark-color);
+  text-decoration: none;
+}
+
+.cards.cards-article .cards-card-body p:not(.tag-pill) {
+  color: var(--text-color-muted);
+  font-size: var(--body-font-size-s);
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* "Read More" link */
+.cards.cards-article .cards-card-body > p:last-child a {
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  letter-spacing: var(--text-link-letter-spacing);
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-underline-offset: var(--text-link-underline-offset);
+}
+
+/* dark section: glass card variant */
+.section.dark .cards.cards-article > ul > li {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+
+.section.dark .cards.cards-article > ul > li h3,
+.section.dark .cards.cards-article > ul > li h5 {
+  color: var(--background-color);
+}
+
+.section.dark .cards.cards-article > ul > li p {
+  color: var(--text-on-dark-muted);
+}
+
+.section.dark .cards.cards-article > ul > li:hover {
+  background-color: var(--cream-color);
+  border-color: var(--border-color);
+}
+
+.section.dark .cards.cards-article > ul > li:hover h3,
+.section.dark .cards.cards-article > ul > li:hover h5,
+.section.dark .cards.cards-article > ul > li:hover p {
+  color: var(--dark-color);
+}
+
+@media (width >= 768px) {
+  .cards.cards-article > ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== Cards Feature variant ===== */
+.cards.cards-feature > ul {
+  grid-template-columns: 1fr;
+  gap: var(--gap-lg);
+}
+
+.cards.cards-feature > ul > li {
+  padding: var(--gap-lg);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--card-border-radius);
+}
+
+/* hide image area — text-only cards */
+.cards.cards-feature .cards-card-image {
+  display: none;
+}
+
+.cards.cards-feature .cards-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  margin: 0;
+}
+
+.cards.cards-feature .cards-card-body h3,
+.cards.cards-feature .cards-card-body h5 {
+  margin: 0;
+  color: var(--background-color);
+  font-size: var(--heading-font-size-m);
+}
+
+.cards.cards-feature .cards-card-body p {
+  margin: 0;
+  color: var(--text-on-dark-muted);
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+}
+
+/* text-button link */
+.cards.cards-feature .cards-card-body a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 700;
+  letter-spacing: var(--text-link-letter-spacing);
+  color: var(--background-color);
+  text-decoration: underline;
+  text-underline-offset: var(--text-link-underline-offset);
+  transition: opacity var(--transition-fast);
+}
+
+.cards.cards-feature .cards-card-body a:hover {
+  opacity: 0.65;
+  color: var(--background-color);
+}
+
+@media (width >= 768px) {
+  .cards.cards-feature > ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* ===== Cards Icon variant (light tiles: small icon, title, button) ===== */
+.cards.cards-icon > ul {
+  grid-template-columns: 1fr;
+  gap: var(--gap-md);
+}
+
+.cards.cards-icon > ul > li {
+  display: flex;
+  flex-direction: column;
+  padding: var(--gap-md);
+  background-color: var(--light-color);
+  border: 0;
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.cards.cards-icon .cards-card-image {
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--gap-lg);
+}
+
+/* handle img inside <p> (no <picture> wrapper) */
+.cards.cards-icon .cards-card-image p {
+  margin: 0;
+}
+
+.cards.cards-icon > ul > li img {
+  width: 56px;
+  height: 56px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.cards.cards-icon .cards-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0;
+}
+
+.cards.cards-icon .cards-card-body h3 {
+  margin: 0 0 var(--gap-lg);
+}
+
+/* push the button to the bottom so buttons align across tiles */
+.cards.cards-icon .cards-card-body > :last-child {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+@media (width >= 600px) {
+  .cards.cards-icon > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .cards.cards-icon > ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== Cards Icon Centered variant (flat, centered: large icon, linked title, text) ===== */
+.cards.cards-icon-centered > ul {
+  grid-template-columns: 1fr;
+  gap: var(--gap-lg, 32px);
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.cards.cards-icon-centered > ul > li {
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+
+/* whole item is the link (built by base JS from the title link) */
+.cards.cards-icon-centered .cards-card-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.cards.cards-icon-centered .cards-card-link:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 4px;
+}
+
+.cards.cards-icon-centered .cards-card-image {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto var(--gap-sm, 16px);
+}
+
+.cards.cards-icon-centered .cards-card-image p {
+  margin: 0;
+}
+
+.cards.cards-icon-centered > ul > li img {
+  width: 100px;
+  height: 100px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.cards.cards-icon-centered .cards-card-body {
+  margin: 0;
+}
+
+.cards.cards-icon-centered .cards-card-body h3 {
+  margin: 0 0 8px;
+  text-decoration: underline;
+}
+
+.cards.cards-icon-centered .cards-card-body p {
+  margin: 0;
+}
+
+@media (width >= 768px) {
+  .cards.cards-icon-centered > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ===== TriNet Aetna (body.trinet) — cards-icon tiles ===== */
+body.trinet .cards.cards-icon {
+  padding: 0 8px;
+}
+
+/* source: wrapping row of tiles, each up to 576px, grown to fill the row */
+body.trinet .cards.cards-icon > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+body.trinet .cards.cards-icon > ul > li {
+  flex: 1 1 250px;
+  align-items: center;
+  max-width: 576px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 15px;
+  background-color: #f3f4f6;
+  box-shadow: none;
+  filter: drop-shadow(0 10px 8px rgb(0 0 0 / 4%)) drop-shadow(0 4px 3px rgb(0 0 0 / 10%));
+  text-align: center;
+}
+
+body.trinet .cards.cards-icon .cards-card-image {
+  margin-bottom: 24px;
+}
+
+body.trinet .cards.cards-icon .cards-card-body {
+  align-items: center;
+}
+
+body.trinet .cards.cards-icon .cards-card-body h3 {
+  margin: 0 0 24px;
+  color: #09090b;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 42px;
+}
+
+body.trinet .cards.cards-icon .cards-card-body .button-wrapper {
+  margin: 0;
+  padding: 4px 0;
+}
+
+@media (width >= 900px) {
+  body.trinet .cards.cards-icon {
+    padding: 0 16px;
+  }
+}
+
+/* source tiles align left from 1200px */
+@media (width >= 1200px) {
+  body.trinet .cards.cards-icon > ul > li {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  body.trinet .cards.cards-icon .cards-card-body {
+    align-items: flex-start;
+  }
+}
+
+body.trinet .cards.cards-icon .cards-card-image .icon,
+body.trinet .cards.cards-icon .cards-card-image .icon img {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+
+/* ===== Aetna State of Florida (body.florida) — cards-icon-centered ===== */
+body.florida .cards.cards-icon-centered {
+  padding-top: 37.5px;
+}
+
+body.florida .cards.cards-icon-centered > ul {
+  gap: 0;
+  max-width: 843px;
+  padding: 0 16px;
+}
+
+@media (width >= 640px) {
+  /* breakpoint-exception: source (Foundation "medium") shows 3 columns from 640px */
+  body.florida .cards.cards-icon-centered > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0;
+  }
+}
+
+body.florida .cards.cards-icon-centered > ul > li {
+  padding: 0 14.0625px;
+}
+
+body.florida .cards.cards-icon-centered .cards-card-link {
+  box-sizing: border-box;
+  padding: 22.5px 15px;
+  color: #7d3f98;
+  font-weight: 700;
+}
+
+body.florida .cards.cards-icon-centered .cards-card-image,
+body.florida .cards.cards-icon-centered > ul > li img {
+  width: 120px;
+  height: 128px;
+}
+
+body.florida .cards.cards-icon-centered .cards-card-image {
+  margin: 0 auto;
+}
+
+body.florida .cards.cards-icon-centered .cards-card-body h3 {
+  margin: 0 0 7.5px;
+  color: #7d3f98;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 21px;
+}
+
+body.florida .cards.cards-icon-centered .cards-card-body p {
+  color: #000;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18px;
+}

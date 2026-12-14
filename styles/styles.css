@@ -1,0 +1,609 @@
+/*
+ * Copyright 2020 Adobe. All rights reserved.
+ * This file is licensed to you under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License. You may obtain a copy
+ * of the License at http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software distributed under
+ * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
+ * OF ANY KIND, either express or implied. See the License for the specific language
+ * governing permissions and limitations under the License.
+ */
+
+:root {
+  /* colors */
+  --background-color: white;
+  --light-color: #f8f8f8;
+  --dark-color: #505050;
+  --text-color: #131313;
+  --link-color: #3b63fb;
+  --link-hover-color: #1d3ecf;
+
+  /* fonts */
+  --body-font-family: roboto, roboto-fallback, sans-serif;
+  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+
+  /* body sizes */
+  --body-font-size-m: 22px;
+  --body-font-size-s: 19px;
+  --body-font-size-xs: 17px;
+
+  /* heading sizes */
+  --heading-font-size-xxl: 55px;
+  --heading-font-size-xl: 44px;
+  --heading-font-size-l: 34px;
+  --heading-font-size-m: 27px;
+  --heading-font-size-s: 24px;
+  --heading-font-size-xs: 22px;
+
+  /* nav height */
+  --nav-height: 64px;
+
+  /* shared design tokens used by the blocks */
+  --accent-color: #7d3f98;
+  --border-color: #dadada;
+  --border-color-light: #e5e7eb;
+  --text-color-muted: #6b7280;
+  --text-on-dark: #fff;
+  --text-on-dark-muted: rgb(255 255 255 / 80%);
+  --cream-color: #faf7f2;
+  --glass-bg: rgb(255 255 255 / 10%);
+  --glass-border: rgb(255 255 255 / 20%);
+  --gap-xs: 4px;
+  --gap-sm: 8px;
+  --gap-md: 16px;
+  --gap-lg: 24px;
+  --gap-xl: 32px;
+  --gap-2xl: 48px;
+  --gap-3xl: 64px;
+  --container-max-width: 1200px;
+  --container-narrow-max-width: 900px;
+  --card-border-radius: 15px;
+  --card-hover-shadow: 0 10px 8px rgb(0 0 0 / 4%), 0 4px 3px rgb(0 0 0 / 10%);
+  --card-hover-transition: box-shadow 0.2s ease, transform 0.2s ease;
+  --button-border-radius: 8px;
+  --button-font-family: inherit;
+  --button-font-size: inherit;
+  --button-font-weight: 600;
+  --button-letter-spacing: normal;
+  --button-padding: 8px 16px;
+  --button-transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  --tag-font-size: 14px;
+  --tag-letter-spacing: 0.02em;
+  --text-link-letter-spacing: normal;
+  --text-link-underline-offset: 3px;
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+}
+
+/* fallback fonts */
+@font-face {
+  font-family: roboto-condensed-fallback;
+  size-adjust: 88.82%;
+  src: local('Arial');
+}
+
+@font-face {
+  font-family: roboto-fallback;
+  size-adjust: 99.529%;
+  src: local('Arial');
+}
+
+@media (width >= 900px) {
+  :root {
+    /* body sizes */
+    --body-font-size-m: 18px;
+    --body-font-size-s: 16px;
+    --body-font-size-xs: 14px;
+
+    /* heading sizes */
+    --heading-font-size-xxl: 45px;
+    --heading-font-size-xl: 36px;
+    --heading-font-size-l: 28px;
+    --heading-font-size-m: 22px;
+    --heading-font-size-s: 20px;
+    --heading-font-size-xs: 18px;
+  }
+}
+
+body {
+  display: none;
+  margin: 0;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+}
+
+body.appear {
+  display: block;
+}
+
+header {
+  height: var(--nav-height);
+}
+
+header .header,
+footer .footer {
+  visibility: hidden;
+}
+
+header .header[data-block-status="loaded"],
+footer .footer[data-block-status="loaded"] {
+  visibility: visible;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0.8em;
+  margin-bottom: 0.25em;
+  font-family: var(--heading-font-family);
+  font-weight: 600;
+  line-height: 1.25;
+  scroll-margin: 40px;
+}
+
+h1 { font-size: var(--heading-font-size-xxl); }
+h2 { font-size: var(--heading-font-size-xl); }
+h3 { font-size: var(--heading-font-size-l); }
+h4 { font-size: var(--heading-font-size-m); }
+h5 { font-size: var(--heading-font-size-s); }
+h6 { font-size: var(--heading-font-size-xs); }
+
+p,
+dl,
+ol,
+ul,
+pre,
+blockquote {
+  margin-top: 0.8em;
+  margin-bottom: 0.25em;
+}
+
+code,
+pre {
+  font-size: var(--body-font-size-s);
+}
+
+pre {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--light-color);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+main > div {
+  margin: 40px 16px;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+/* links */
+a:any-link {
+  color: var(--link-color);
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+/* buttons */
+p.button-wrapper {
+  margin: 12px 0;
+}
+
+a.button:any-link,
+button.button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  margin: 0;
+  border: 2px solid transparent;
+  border-radius: 2.4em;
+  padding: 0.5em 1.2em;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a.button[aria-disabled="true"],
+button.button:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+a.button.primary,
+button.button.primary {
+  border-color: var(--text-color);
+  background-color: var(--text-color);
+  color: var(--background-color);
+}
+
+a.button.primary:hover,
+a.button.primary:focus-visible,
+button.button.primary:hover,
+button.button.primary:focus-visible {
+  border-color: var(--dark-color);
+  background-color: var(--dark-color);
+  color: var(--light-color);
+}
+
+a.button.primary[aria-disabled="true"],
+a.button.primary[aria-disabled="true"]:hover,
+a.button.primary[aria-disabled="true"]:focus-visible,
+button.button.primary:disabled,
+button.button.primary:disabled:hover,
+button.button.primary:disabled:focus-visible {
+  background-color: var(--light-color);
+  border-color: var(--light-color);
+  color: var(--dark-color);
+}
+
+a.button.secondary,
+button.button.secondary {
+  border-color: var(--text-color);
+  background-color: transparent;
+  color: var(--text-color);
+}
+
+a.button.secondary:hover,
+a.button.secondary:focus-visible,
+button.button.secondary:hover,
+button.button.secondary:focus-visible {
+  border-color: var(--dark-color);
+  background-color: var(--light-color);
+  color: var(--dark-color);
+}
+
+a.button.secondary[aria-disabled="true"],
+a.button.secondary[aria-disabled="true"]:hover,
+a.button.secondary[aria-disabled="true"]:focus-visible,
+button.button.secondary:disabled,
+button.button.secondary:disabled:hover,
+button.button.secondary:disabled:focus-visible {
+  background-color: var(--light-color);
+  border-color: var(--light-color);
+  color: var(--dark-color);
+}
+
+/* high-impact call-to-action */
+a.button.accent,
+button.button.accent {
+  border-color: var(--link-color);
+  background-color: var(--link-color);
+  color: var(--background-color);
+}
+
+a.button.accent:hover,
+a.button.accent:focus-visible,
+button.button.accent:hover,
+button.button.accent:focus-visible {
+  border-color: var(--link-hover-color);
+  background-color: var(--link-hover-color);
+}
+
+a.button.accent[aria-disabled="true"],
+a.button.accent[aria-disabled="true"]:hover,
+a.button.accent[aria-disabled="true"]:focus-visible,
+button.button.accent:disabled,
+button.button.accent:disabled:hover,
+button.button.accent:disabled:focus-visible {
+  background-color: var(--light-color);
+  border-color: var(--light-color);
+  color: var(--dark-color);
+}
+
+main img {
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}
+
+.icon {
+  display: inline-block;
+  height: 24px;
+  width: 24px;
+}
+
+.icon img {
+  height: 100%;
+  width: 100%;
+}
+
+/* sections */
+main > .section {
+  margin: 40px 0;
+}
+
+main > .section > div {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+main > .section:first-of-type {
+  margin-top: 0;
+}
+
+@media (width >= 900px) {
+  main > .section > div {
+    padding: 0 32px;
+  }
+}
+
+/* section metadata */
+main .section.light,
+main .section.highlight {
+  background-color: var(--light-color);
+  margin: 0;
+  padding: 40px 0;
+}
+
+/* purple brand band (e.g. "Got a Question?" phone callout) */
+main .section.purple {
+  background-color: #7d3f98;
+  color: #fff;
+  margin: 0;
+  padding: 48px 0;
+}
+
+main .section.purple h1,
+main .section.purple h2,
+main .section.purple h3,
+main .section.purple p,
+main .section.purple a:any-link {
+  color: #fff;
+}
+
+/* centered text section (e.g. Aetna State of Florida welcome / temporary ID card) */
+main .section.centered .default-content-wrapper {
+  max-width: 900px;
+  text-align: center;
+}
+
+/* ===== TriNet Aetna page styles (body.trinet) ===== */
+/* stylelint-disable no-descending-specificity -- site theme layered over shared rules */
+body.trinet main {
+  font-family: CVS, ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: #1f2937;
+}
+
+body.trinet main h1,
+body.trinet main h2,
+body.trinet main h3,
+body.trinet main h4 {
+  font-family: inherit;
+}
+
+body.trinet main p,
+body.trinet main li {
+  color: #000;
+}
+
+body.trinet main a:any-link {
+  color: #7d3f98;
+  font-weight: 700;
+}
+
+body.trinet main a.button:any-link {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background-color: #7d3f98;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+body.trinet main a.button:any-link:hover,
+body.trinet main a.button:any-link:focus-visible {
+  background-color: #5d2f71;
+  color: #fff;
+}
+
+body.trinet main > .section {
+  margin: 0;
+}
+
+body.trinet main > .section > div {
+  max-width: none;
+  padding: 0;
+}
+
+/* purple welcome band */
+body.trinet main .section.purple {
+  padding: 16px 0;
+}
+
+body.trinet main .section.purple .default-content-wrapper {
+  padding: 0 8px;
+}
+
+body.trinet main .section.purple p {
+  margin: 0;
+  font-size: 24px;
+  line-height: 36px;
+  font-weight: 900;
+  color: #fff;
+}
+
+body.trinet main .section.purple strong {
+  font-weight: 900;
+}
+
+/* light grey band (member info) */
+body.trinet main .section.light {
+  background-color: #f5f5f5;
+  padding: 48px 0;
+}
+
+/* centered title section (benefits and coverage) */
+body.trinet main .section.centered:not(.purple) {
+  padding: 48px 0;
+}
+
+body.trinet main .section.centered .default-content-wrapper {
+  max-width: none;
+}
+
+body.trinet main .section.centered h2 {
+  margin: 0 0 24px;
+  color: #7d3f98;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 48px;
+}
+
+/* source container widths: full / 600 / 900 / 1200 */
+@media (width >= 600px) {
+  body.trinet main > .section > div {
+    max-width: 600px;
+  }
+}
+
+@media (width >= 900px) {
+  body.trinet main > .section > div {
+    max-width: 900px;
+  }
+
+  body.trinet main .section.purple p {
+    font-size: 28px;
+    line-height: 42px;
+  }
+}
+
+@media (width >= 1200px) {
+  body.trinet main > .section > div {
+    max-width: 1200px;
+  }
+
+  body.trinet main .section.purple .default-content-wrapper {
+    padding: 0 16px;
+  }
+
+  body.trinet main .section.purple p {
+    font-size: 32px;
+    line-height: 48px;
+  }
+}
+
+/* ===== Aetna State of Florida page styles (body.florida) ===== */
+body.florida main {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #0a0a0a;
+}
+
+body.florida main h1,
+body.florida main h2,
+body.florida main h3,
+body.florida main h4 {
+  /* source stack minus Roboto: this site loads a Roboto web font the source does not */
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+body.florida main > .section {
+  margin: 0;
+}
+
+body.florida main > .section > div {
+  max-width: 1125px;
+}
+
+/* purple PDF / call-to-action button */
+body.florida main a.button:any-link {
+  border: 1px solid transparent;
+  border-radius: 8.1px;
+  padding: 13.5px 27px;
+  background-color: #7d3f98;
+  color: #fefefe;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 13.5px;
+}
+
+body.florida main a.button:any-link:hover,
+body.florida main a.button:any-link:focus-visible {
+  background-color: #5d2f71;
+  color: #fefefe;
+}
+
+/* centered welcome / temporary ID card text */
+body.florida main .section.centered {
+  padding: 22px 0 15px;
+}
+
+body.florida main .section.centered .default-content-wrapper {
+  max-width: 816px;
+  padding: 0 18.75px;
+  color: #454545;
+}
+
+body.florida main .section.centered h3 {
+  margin: 0 0 11.25px;
+  color: #454545;
+  font-size: 22.5px;
+  font-weight: 600;
+  line-height: 27px;
+}
+
+body.florida main .section.centered p {
+  margin: 0 0 15px;
+  color: #454545;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+body.florida main .section.centered h3:first-child + p {
+  font-size: 16.5px;
+  line-height: 26.4px;
+}
+
+body.florida main .section.centered .default-content-wrapper h3 + p + h3 {
+  margin: 54px 0 7.5px;
+  padding-top: 18px;
+  border-top: 1px solid #aeaeae;
+  font-size: 18px;
+  line-height: 25.2px;
+}
+
+body.florida main .section.centered .button-wrapper {
+  margin: 0;
+}
+
+/* purple phone callout band */
+body.florida main .section.purple {
+  margin-top: 54px;
+  padding: 90px 0;
+  border-bottom: 20px solid #5d2f71;
+}
+
+/* the hero photo runs edge to edge at every width */
+body.trinet main > .section.hero-container > div {
+  max-width: none;
+}
